@@ -1,4 +1,43 @@
-# Zuck 7.0
+# Zuck 7.12
+
+[**Download for Linux x86-64**](https://github.com/Alexander-Mitrofanov/Zuck/releases/download/v7.12/zuck-7.12-research-linux-x86_64.zip) · [SHA-256 file](https://github.com/Alexander-Mitrofanov/Zuck/releases/download/v7.12/zuck-7.12-research-linux-x86_64.zip.sha256) · [Release page](https://github.com/Alexander-Mitrofanov/Zuck/releases/tag/v7.12)
+
+Zuck identifies CRISPR repeat families and spacer sequences in paired metagenomic reads. The **7.12 workflow** combines the native discovery engine, paired-read recovery, an independent ML screen, repeat reconstruction and an evidence-based check for spacer substitutions. It runs offline with Python 3.11+ and standard Linux runtime libraries. No CRASS installation is needed.
+
+## Run 7.12
+
+Download the Linux ZIP and checksum file above. Use the following commands in the download directory, substituting your paired FASTQ filenames. Choose a new output directory.
+
+```bash
+sha256sum -c zuck-7.12-research-linux-x86_64.zip.sha256
+unzip zuck-7.12-research-linux-x86_64.zip
+cd zuck-7.12-research-linux-x86_64
+python3 -B zuck.py --verify
+python3 -B zuck.py --input-files R1.fastq.gz R2.fastq.gz --output-folder result
+```
+
+Check `result/run.json` for completion. The final calls are in `result/7.12/spacers.fasta` and `result/7.12/repeats.fasta`. For rare variants, review the correction decisions or use `--policy replicated`. The default `joint` policy can replace a genuine rare sequence.
+
+[User guide](workflow/README.md) · [Evidence policies, benchmark and limitations](workflow/RELEASE.md) · [Changelog](CHANGELOG.md)
+
+## Source layout
+
+The [workflow](workflow/) directory contains the launcher, models, manifests and component code. The release ZIP also contains four native executables. To run the tested combination, use the ZIP linked above. GitHub’s automatic source archives omit compiled programs.
+
+The CMake and Docker instructions below build the native 7.0 core used in 7.12. Its two executables, `Zuck` and `zuck-kmer-spectrum`, retain their own version numbers. The other two programs are built from [workflow-native](workflow-native/) with a C++17 compiler.
+
+```bash
+g++ -std=c++17 -O3 -Wall -Wextra workflow-native/scan78.cpp -o scan78
+g++ -std=c++17 -O3 -Wall -Wextra -Werror workflow-native/recruit79.cpp -o recruit79
+```
+
+The packaged launcher verifies exact file hashes. Locally compiled binaries may differ and fail those checks. To inspect the verified inputs, see [the package manifest](workflow/SHA256SUMS) and [component digests](workflow/components.json).
+
+---
+
+## Native discovery engine 7.0
+
+The rest of this page documents the underlying native engine and its own outputs. For the complete 7.12 workflow, use [the launcher guide](workflow/README.md).
 
 Zuck detects CRISPR repeat families and spacer sequences in metagenomic reads. Version 7.0 estimates sequencing depth directly from FASTQ. When reads support a uniform estimate below 5×, it searches for complete spacers observed only once whose boundaries are supported by repeats on both sides. At intermediate, high, mixed or uncertain coverage, it uses the full 6.1 calling logic.
 

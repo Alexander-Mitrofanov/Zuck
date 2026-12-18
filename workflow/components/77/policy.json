@@ -1,0 +1,33 @@
+{
+  "baseline": {
+    "baseline": {
+      "array": {
+        "high": 0.1,
+        "possible": 0.0,
+        "strict": 0.325
+      },
+      "method": "geometric",
+      "spacer": {
+        "high": 0.15,
+        "possible": 0.0,
+        "strict": 0.2
+      }
+    },
+    "method": "p01",
+    "rule": {
+      "ceiling": 1.01,
+      "family": 4,
+      "full": 1,
+      "others": 0,
+      "site": 2
+    }
+  },
+  "method": "p53",
+  "rule": {
+    "multiple": true,
+    "single": true,
+    "sites": false,
+    "ties": "site",
+    "votes": 3
+  }
+}

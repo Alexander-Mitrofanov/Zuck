@@ -1,5 +1,12 @@
 # Zuck changelog
 
+## Zuck 7.12
+
+- Added an offline launcher that takes paired FASTQs through the native engine, ML screening, repeat reconstruction and spacer correction. The release includes the trained models and four Linux executables.
+- Added a final check for up to two spacer substitutions using repeat context, paired-read fingerprints and distinct starts. The 7.11 repeat set is preserved. Displaced spacers and correction evidence are exported for review.
+- Added four correction policies and support for reusing a verified 7.11 result. The default `joint` policy scored highest on the simulated comparison panel. The more conservative `replicated` setting can help preserve rare variants.
+- Documented [usage](workflow/README.md) and [benchmark results and limitations](workflow/RELEASE.md).
+
 ## Zuck 7.0 — 23 November 2026
 
 - Added FASTQ-based depth estimation and the `adaptive` launcher. A uniform estimate below 5× enables sparse-junction recovery. Mixed or uncertain depth and uniform estimates of at least 5× use the full 6.1 preset.
