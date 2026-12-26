@@ -1,5 +1,11 @@
 # Zuck changelog
 
+## Zuck 7.18-rc1
+
+- Added optional `short125` and `recovery-joint` policies for uniform 100–150 base paired reads. Existing commands default to the 7.12 workflow.
+- Added separate exports for selected calls and rejected recovery candidates. The `--verify-result` command checks completed recovery outputs.
+- Tested the package on the original 7.12 benchmark and on 160 additional positive simulations with 48 controls. The 1× comparison exposed more shortened calls. See the [benchmark results](docs/validation-7.18-rc1.md) and [input guide](workflow-7.18-rc1/README.md).
+
 ## Zuck 7.12
 
 - Added an offline launcher that takes paired FASTQs through the native engine, ML screening, repeat reconstruction and spacer correction. The release includes the trained models and four Linux executables.

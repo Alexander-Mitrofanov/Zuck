@@ -1,10 +1,61 @@
-# Zuck 7.12
+# Zuck 7.18-rc1
+
+[**Linux x86-64 download**](https://github.com/Alexander-Mitrofanov/Zuck/releases/download/v7.18-rc1/zuck-7.18-rc1-linux-x86_64.zip) · [SHA-256 file](https://github.com/Alexander-Mitrofanov/Zuck/releases/download/v7.18-rc1/zuck-7.18-rc1-linux-x86_64.zip.sha256) · [Release page](https://github.com/Alexander-Mitrofanov/Zuck/releases/tag/v7.18-rc1) · [Stable 7.12](https://github.com/Alexander-Mitrofanov/Zuck/releases/tag/v7.12)
+
+Zuck identifies CRISPR repeats, spacers and their associations in paired metagenomic reads. This prerelease adds two optional recovery policies. The default still runs the 7.12 workflow.
+
+* Use **`--policy short125`** for small, synchronized libraries with a single read length of 100–150 bases. This selects Joint recovery through 125 bases and Rapid recovery from 126 bases.
+* Use `--policy recovery-joint` to run the full search even on longer reads.
+* Retain the default for very shallow libraries similar to the 1× benchmark. There the new method reported more shortened spacers. [See the matched benchmarks and failure cases](docs/validation-7.18-rc1.md).
+
+## Run 7.18-rc1
+
+Use the Linux ZIP and checksum linked above. The ZIP includes the eight native executables and models. GitHub’s automatic source archives omit compiled programs. You need Python 3.11 or later and compatible Linux libraries including `GLIBC_2.34` and `GLIBCXX_3.4.32`. No network connection or CRASS installation is needed at run time.
+
+From the download directory, substitute your synchronized FASTQ paths and choose a fresh output directory.
+
+```bash
+sha256sum -c zuck-7.18-rc1-linux-x86_64.zip.sha256
+unzip zuck-7.18-rc1-linux-x86_64.zip
+cd zuck-7.18-rc1-linux-x86_64
+python3 -IB zuck.py --verify
+python3 -IB zuck.py --policy short125 \
+  --input-files R1.fastq.gz R2.fastq.gz --output-folder result
+python3 -IB zuck.py --verify-result result
+```
+
+Check `result/run.json` for completion. The `result/7.18/` directory contains the selected spacers, repeats and associations, a record of recovery decisions and a separate list of rejected candidates for review.
+
+[Input and output guide](workflow-7.18-rc1/README.md) · [Packaged study](workflow-7.18-rc1/RELEASE.md) · [Build identities](workflow-7.18-rc1/BUILD.json) · [Changelog](CHANGELOG.md)
+
+## Source for this candidate
+
+The [7.18-rc1 workflow](workflow-7.18-rc1/) contains the 252 source, model and support files from the tested ZIP. The [manifest](workflow-7.18-rc1/SHA256SUMS) also lists the eight native executables shipped in that ZIP. The earlier workflow remains in [workflow/](workflow/).
+
+The four new programs rebuilt byte for byte with GNU C++ 13.3.0 on the test system. To inspect the builds, run the following from the repository root. This writes to a new temporary directory and leaves the packaged files intact.
+
+```bash
+set -eu
+dest=$(mktemp -d)
+for name in rapid17 rapid18 seed19 evidence20
+do
+    g++ -std=c++17 -O3 -DNDEBUG -Wall -Wextra -pedantic -Werror \
+        "workflow-7.18-rc1/components/additions/$name.cpp" -o "$dest/$name"
+    sha256sum "$dest/$name"
+done
+```
+
+Compare the printed digests with `native` in [BUILD.json](workflow-7.18-rc1/BUILD.json). The other four programs come from the same native core and [workflow-native sources](workflow-native/) as 7.12, described below. Compiler and library versions can affect binary digests. Use the Linux ZIP for the tested distribution.
+
+---
+
+## Stable release 7.12
 
 [**Download for Linux x86-64**](https://github.com/Alexander-Mitrofanov/Zuck/releases/download/v7.12/zuck-7.12-research-linux-x86_64.zip) · [SHA-256 file](https://github.com/Alexander-Mitrofanov/Zuck/releases/download/v7.12/zuck-7.12-research-linux-x86_64.zip.sha256) · [Release page](https://github.com/Alexander-Mitrofanov/Zuck/releases/tag/v7.12)
 
 Zuck identifies CRISPR repeat families and spacer sequences in paired metagenomic reads. The **7.12 workflow** combines the native discovery engine, paired-read recovery, an independent ML screen, repeat reconstruction and an evidence-based check for spacer substitutions. It runs offline with Python 3.11+ and standard Linux runtime libraries. No CRASS installation is needed.
 
-## Run 7.12
+### Run 7.12
 
 Download the Linux ZIP and checksum file above. Use the following commands in the download directory, substituting your paired FASTQ filenames. Choose a new output directory.
 
@@ -20,7 +71,7 @@ Check `result/run.json` for completion. The final calls are in `result/7.12/spac
 
 [User guide](workflow/README.md) · [Evidence policies, benchmark and limitations](workflow/RELEASE.md) · [Changelog](CHANGELOG.md)
 
-## Source layout
+### Source layout for 7.12
 
 The [workflow](workflow/) directory contains the launcher, models, manifests and component code. The release ZIP also contains four native executables. To run the tested combination, use the ZIP linked above. GitHub’s automatic source archives omit compiled programs.
 
@@ -37,7 +88,7 @@ The packaged launcher verifies exact file hashes. Locally compiled binaries may 
 
 ## Native discovery engine 7.0
 
-The rest of this page documents the underlying native engine and its own outputs. For the complete 7.12 workflow, use [the launcher guide](workflow/README.md).
+The rest of this page documents the native engine and its own outputs. For the full release candidate, see the [7.18-rc1 launcher guide](workflow-7.18-rc1/README.md).
 
 Zuck detects CRISPR repeat families and spacer sequences in metagenomic reads. Version 7.0 estimates sequencing depth directly from FASTQ. When reads support a uniform estimate below 5×, it searches for complete spacers observed only once whose boundaries are supported by repeats on both sides. At intermediate, high, mixed or uncertain coverage, it uses the full 6.1 calling logic.
 

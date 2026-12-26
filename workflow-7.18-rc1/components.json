@@ -1,0 +1,28 @@
+{
+  "version": "7.18-rc1",
+  "target": "linux-x86_64",
+  "archives": {
+    "712": {
+      "file": "zuck-7.12-research-linux-x86_64.zip",
+      "sha256": "1030715e437bbecc9f4e71f7595b4c8c4620b55ffc1b78ae3d719ac9eee39f3c",
+      "files": 132
+    },
+    "717": {
+      "file": "zuck717.zip",
+      "sha256": "b79e7957b2117bfa8dbe3997f3f40717d8401debe58b6884b5bc26e57019c953",
+      "files": 61
+    },
+    "additions": {
+      "file": "zuck-additions.zip",
+      "sha256": "000eec5362ca9e1376c20d3acd86515f87feaaa40370a4bb342124d8996c4afa",
+      "files": 57
+    }
+  },
+  "recovery": {
+    "recover93.py": "22ab16e744f32f9d1f8c520ee5215ec3211cf078879c105f96f320db312e9c60",
+    "schedule97.py": "d5c1a252e60d2701bbf1b656b02a7ac6b05dd2cd99de9b6ab3d539fb57aeac70",
+    "testrecover93.py": "bebe1a87fdf2bca72ab2b0260851ca78699f047180b2a48cf16906f80d68f821",
+    "testschedule97.py": "248c164e3883aca1a6a7536c91d966929c780be9eac1cda6948394ac01d335a4",
+    "recovery-table93.json.gz": "719c16b8e4b775900d8955ea84a8e06ae3a3bf0f4c73635c561b042b9d759712"
+  }
+}

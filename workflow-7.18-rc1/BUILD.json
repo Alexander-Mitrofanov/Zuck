@@ -1,0 +1,22 @@
+{
+  "native": {
+    "components/712/components/77/baseline/baseline/baseline/baseline/baseline/baseline/core/Zuck": "b2bb2f393c130a414d667ee8e8a59898f6b0a09410c4e112f9dc5765b26bb025",
+    "components/712/components/77/baseline/baseline/baseline/baseline/baseline/baseline/core/zuck-kmer-spectrum": "e801548c44ed830bef9c5d18cced0882e418ad471155495635856129ce225234",
+    "components/712/components/78/scan78": "b440cb54e7aa0092357491fab7851f03a8858fd4f4833801a2e9eb2d8c1a4d20",
+    "components/712/components/79/recruit79": "a6bf4a14e9a552293fdc37b10fe0aa2c32c9d3a58e592210fd2f1ba0f77786f5",
+    "components/additions/evidence20": "b7cab5ea7a44ce58c14e06104aa5ad7209b3b69773fc4fc4d8a9fc77dbd43c38",
+    "components/additions/rapid17": "19a125f868410d0655ad3e339916987afbc28c0c8d01cc71e506d6ca96d877f4",
+    "components/additions/rapid18": "9d95a25dafc1206ddcaa93d836ef8ff9fc9deae74b0e5403ef78476b7caf73f6",
+    "components/additions/seed19": "ef0d33732e2003841b522d431ce075e25f31fb0d202f95973d25ead64ec20868"
+  },
+  "omitted_717_guides": [
+    "USAGE.md",
+    "USAGE16.md",
+    "USAGE17.md"
+  ],
+  "packaged_717": "43389e5eacac5cb669abd246723ea64686c6e665e8e006c76e217bfd18d4f5e9",
+  "packaged_selector": "c8390c7fde8e817656a663e0a86b33dad51f76cc549b5ef359f750c9a67895b3",
+  "upstream_717": "a74055d7d9e608e65919aaa4d98512f924ccfcc80022c6c4c056a68b6aa063f6",
+  "upstream_selector": "d5c1a252e60d2701bbf1b656b02a7ac6b05dd2cd99de9b6ab3d539fb57aeac70",
+  "version": "7.18-rc1"
+}
