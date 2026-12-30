@@ -1,5 +1,11 @@
 # Zuck changelog
 
+## Zuck 7.18-rc2
+
+- Reused the initial recovery search within each job. Serial `short125` saved 11.65% of elapsed time over rc1 on the primary simulations and 3.03% on historical positives.
+- Added optional `--overlap-stages` for running both Joint commands concurrently. Serial execution remains the default. Overlap can increase peak memory and slowed Joint on a single CPU.
+- Confirmed byte-for-byte agreement of the five scientific outputs with rc1 on 2,958 distinct supported inputs. The models, native executables and default 7.12 workflow are unchanged. See [benchmarks and limitations](docs/validation-7.18-rc2.md) and the [user guide](workflow-7.18-rc2/README.md).
+
 ## Zuck 7.18-rc1
 
 - Added optional `short125` and `recovery-joint` policies for uniform 100–150 base paired reads. Existing commands default to the 7.12 workflow.

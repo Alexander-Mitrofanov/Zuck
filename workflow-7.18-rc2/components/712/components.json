@@ -1,0 +1,43 @@
+{
+  "version": "7.12-research",
+  "build": 1,
+  "policy": "joint",
+  "platform": "linux-x86_64",
+  "components": {
+    "77": {
+      "study": "zuck77_linkage_20261215",
+      "archive": "zuck-7.7-research-linux-x86_64.zip",
+      "sha256": "8b7e347a8479dfe09faee674e3277792425302ee83aac21cabc5ec72354d195a"
+    },
+    "78": {
+      "study": "zuck78_consensus_20261216",
+      "archive": "zuck-7.8-r2-research-linux-x86_64.zip",
+      "sha256": "dedb7fe6b17cb123c4fe6b8b3c4a64c1b36867c9212e9f104b81565f17875471"
+    },
+    "79": {
+      "study": "zuck79_recovery_20261216",
+      "archive": "zuck-7.9-research-linux-x86_64.zip",
+      "sha256": "9faec45295e73787497bb77f0cf292a1f600953bb3daa9d8e9e8acb4d592e87c"
+    },
+    "710": {
+      "study": "zuck_diverse_20261217",
+      "archive": "zuck710.zip",
+      "sha256": "654a47b188ab57328fb5e913b1c34aab889143dbbe5b8842b529b0b656e9739b"
+    },
+    "711": {
+      "study": "zuck711_20261217",
+      "archive": "zuck711.zip",
+      "sha256": "75d62cd098882a5fb98a1a5e8c6da495b3634234864241c5367d8f945e38a4c7"
+    },
+    "712": {
+      "study": "zuck712_20261217",
+      "archive": "zuck712.zip",
+      "sha256": "7ecb67d6622278c8f9d761fc4d581dcf37fb03b4dd8ad7a91669e03cc175ca8b"
+    },
+    "ml": {
+      "study": "zuck_council_20261216",
+      "archive": "zuck79-council.zip",
+      "sha256": "24e529c0554652f30249687811658a53f73b93c1656176ffecaadd7e2b27b741"
+    }
+  }
+}

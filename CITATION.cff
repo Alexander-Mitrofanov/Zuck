@@ -2,8 +2,8 @@ cff-version: 1.2.0
 message: "Cite this software with its source revision and run-manifest fingerprint."
 title: "Zuck"
 type: software
-version: "7.18-rc1"
-repository-code: "https://github.com/Alexander-Mitrofanov/Zuck/tree/v7.18-rc1"
+version: "7.18-rc2"
+repository-code: "https://github.com/Alexander-Mitrofanov/Zuck/tree/v7.18-rc2"
 authors:
   - family-names: "Talibli"
     given-names: "Fikrat"
